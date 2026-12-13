@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>시연물 5 · Polarline — 조아택배 오른쪽 패널 시연물</title>
+<style>
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;height:100%;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select{font-family:inherit}
+/* Fixed gray placeholder for existing left sidebar & dimmed workspace behind right panel */
+.stage{display:flex;height:100vh;width:100%;background:#E9ECF0;position:relative;overflow:hidden}
+.left-placeholder{width:208px;flex:0 0 208px;background:#DFE3E8;border-right:1px solid #CFD5DD;padding:16px 12px;display:flex;flex-direction:column;gap:10px}
+.lp-title{font-size:11px;font-weight:700;color:#64748B;letter-spacing:.03em;padding:4px 6px}
+.lp-box{height:34px;border-radius:7px;background:#D1D7DF}
+.lp-box.sm{height:24px;width:65%;margin-top:6px;background:#CBD2DB}
+.lp-box.act{background:#B8C2CE}
+.bg-placeholder{flex:1;min-width:0;padding:20px;display:flex;flex-direction:column;gap:14px;background:#ECEFF3}
+.bp-bar{height:38px;border-radius:8px;background:#DFE4EA;width:72%}
+.bp-card{height:84px;border-radius:10px;background:#E2E6EC}
+.bp-note{margin-top:auto;font-size:11px;color:#64748B;line-height:1.5}
+.bp-note a{color:#475569;word-break:break-all}
+
+/* Right detail panel wrapper */
+.panel-wrap{width:760px;max-width:calc(100vw - 208px);flex:0 0 760px;height:100vh;display:flex;flex-direction:column;position:relative;z-index:2}
+
+/* Shared layout primitives inside panel */
+.panel-body{flex:1;min-height:0;overflow-y:auto;padding-bottom:24px}
+.tab-pane{display:none}
+.tab-pane.active{display:block}
+.panel-footer{position:sticky;bottom:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.footer-left{display:flex;align-items:center;gap:8px}
+.footer-center{display:flex;align-items:center;gap:8px}
+.footer-right{display:flex;align-items:center;gap:8px}
+.sr-fake{font-size:11px;opacity:.68;text-align:center;padding:10px 16px 4px}
+
+/* Responsive 768px tablet portrait */
+@media (max-width: 980px){
+  .left-placeholder{width:56px;flex:0 0 56px;padding:12px 8px;align-items:center}
+  .lp-title,.lp-box.sm{display:none}
+  .lp-box{width:34px;height:34px}
+  .bg-placeholder{display:none}
+  .panel-wrap{width:calc(100vw - 56px);max-width:calc(100vw - 56px);flex:1 1 auto}
+}
+
+
+.panel-wrap{background:#F4F3EE;border-left:1px solid #D6D3C9;color:#141413}
+.ref-banner{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 24px;font-size:11px;color:#57534E;background:#ECEAE3;border-bottom:1px solid #D6D3C9}
+.ref-banner a{color:#141413;text-decoration:underline;font-weight:700;white-space:nowrap}
+.panel-header{display:flex;justify-content:space-between;align-items:center;padding:18px 24px 12px;background:#FFFFFF}
+.ph-left{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.ph-title{margin:0;font-size:19px;font-weight:700;letter-spacing:-.02em;color:#141413}
+/* Underline tabs */
+.panel-tabs{display:flex;gap:24px;padding:0 24px;background:#FFFFFF;border-bottom:1px solid #DCDAD3}
+.p-tab{background:none;border:none;border-bottom:2px solid transparent;padding:11px 2px;font-size:13px;font-weight:600;color:#78716C;cursor:pointer;margin-bottom:-1px}
+.p-tab.active{color:#111111;border-bottom-color:#111111}
+.panel-body{padding:18px 24px}
+
+/* Semantic status chips: 정상 초록 · 주의 노랑 · 위험 빨강 */
+.st-chip{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:4px;font-size:11.5px;font-weight:700;border:1px solid transparent}
+.st-chip.st-ok{background:#DCFCE7;color:#166534;border-color:#BBF7D0}
+.st-chip.st-warn{background:#FEF9C3;color:#854D0E;border-color:#FDE047}
+.st-chip.st-danger{background:#FEE2E2;color:#991B1B;border-color:#FECACA}
+.st-chip.st-info{background:#E7E5E4;color:#292524;border-color:#D6D3D1}
+
+/* White cards + thin borders over calm linen */
+.summary-strip{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 18px;background:#FFFFFF;border:1px solid #DCDAD3;border-radius:6px;margin-bottom:14px;flex-wrap:wrap}
+.sum-left{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.sum-lbl{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:#78716C}
+.sum-val{font-size:24px;font-weight:800;color:#111111}
+.sum-sub{font-size:12px;color:#57534E}
+.pay-group{display:inline-flex;gap:4px}
+.pay-opt{background:#F5F5F4;border:1px solid #DCDAD3;border-radius:5px;padding:6px 12px;font-size:12.5px;font-weight:600;color:#44403C;cursor:pointer}
+.pay-opt.on{background:#111111;border-color:#111111;color:#FFFFFF}
+
+.meta-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:14px 18px;background:#FFFFFF;border:1px solid #DCDAD3;border-radius:6px;margin-bottom:14px}
+.meta-k{display:block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:#78716C;margin-bottom:4px}
+
+.sec{background:#FFFFFF;border:1px solid #DCDAD3;border-radius:6px;padding:16px 18px;margin-bottom:14px}
+.sec-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;margin-bottom:14px;border-bottom:1px solid #ECEAE3}
+/* Uppercase section titles */
+.sec-kicker{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:#57534E}
+
+.fld-stack{display:flex;flex-direction:column;gap:12px}
+.fld{display:flex;flex-direction:column;gap:5px;min-width:0}
+.fld-l{font-size:11.5px;font-weight:600;color:#57534E}
+.inp{height:38px;padding:0 11px;border:1px solid #D6D3C9;border-radius:5px;font-size:13.5px;color:#141413;background:#FFFFFF;width:100%;min-width:0}
+.inp:focus{outline:none;border-color:#111111}
+.inp.num{text-align:right;font-variant-numeric:tabular-nums}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+
+.inline-grp{display:flex;gap:8px;align-items:center}
+.inline-grp .inp{flex:1}
+.two-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tri-grid{display:grid;grid-template-columns:1.4fr .7fr .9fr;gap:10px}
+.quad-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+
+.chip-row{display:flex;flex-wrap:wrap;gap:6px}
+.m-chip{background:#F5F5F4;border:1px solid #D6D3C9;border-radius:4px;padding:5px 10px;font-size:12px;font-weight:600;color:#44403C;cursor:pointer}
+.m-chip.on{background:#111111;border-color:#111111;color:#FFFFFF}
+
+.rec-list{display:flex;flex-direction:column;gap:8px}
+.rec-item{text-align:left;background:#FAFAF9;border:1px solid #DCDAD3;border-radius:5px;padding:10px 12px;cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.rec-item.on{border-color:#111111;background:#FFFFFF;box-shadow:inset 3px 0 0 #111111}
+.rec-top{font-size:13px;color:#141413}
+.rec-addr{font-size:12px;color:#57534E}
+
+.item-table{display:flex;flex-direction:column;gap:8px}
+.item-head{display:grid;grid-template-columns:1fr 68px 94px;gap:8px;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:#78716C}
+.item-grid{display:grid;grid-template-columns:1fr 68px 94px;gap:8px}
+.rate-readout{margin-top:10px;font-size:12.5px;color:#57534E}
+.rate-readout strong{color:#111111;font-size:14.5px}
+
+.kv-list{display:flex;flex-direction:column}
+.kv-row{display:grid;grid-template-columns:116px 1fr;gap:10px;padding:9px 0;border-bottom:1px solid #F0EEE8;font-size:13.5px}
+.kv-row:last-child{border-bottom:none}
+.kv-k{font-size:11.5px;font-weight:700;color:#78716C}
+.kv-v{color:#141413}
+
+/* Buttons: Primary = solid BLACK fill (#111111) */
+.btn-close{height:34px;padding:0 12px;background:#FFFFFF;border:1px solid #D6D3C9;border-radius:5px;color:#292524;font-size:12.5px;font-weight:600;cursor:pointer}
+.btn-sec{height:38px;padding:0 14px;background:#FFFFFF;border:1px solid #D6D3C9;border-radius:5px;color:#141413;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
+.btn-sec.btn-sm{height:28px;padding:0 10px;font-size:11.5px}
+.btn-pri{height:38px;padding:0 22px;background:#111111;border:1px solid #111111;border-radius:5px;color:#FFFFFF;font-size:13.5px;font-weight:700;cursor:pointer;white-space:nowrap}
+.btn-danger{height:38px;padding:0 14px;background:#FEE2E2;border:1px solid #FCA5A5;border-radius:5px;color:#991B1B;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+
+.panel-footer{padding:12px 24px;background:#FFFFFF;border-top:1px solid #DCDAD3}
+@media (max-width:768px){
+  .panel-header,.panel-tabs,.panel-body,.panel-footer,.ref-banner{padding-left:14px;padding-right:14px}
+  .quad-grid{grid-template-columns:1fr 1fr}
+  .meta-strip{grid-template-columns:1fr}
+}
+
+</style>
+</head>
+<body>
+<div class="stage">
+  <!-- 왼쪽 고정 운영 메뉴 자리 표시 (회색) -->
+  <aside class="left-placeholder" aria-label="기존 왼쪽 메뉴 자리 표시">
+    <div class="lp-title">기존 왼쪽 메뉴 (고정)</div>
+    <div class="lp-box act"></div>
+    <div class="lp-box"></div>
+    <div class="lp-box sm"></div>
+    <div class="lp-box"></div>
+    <div class="lp-box"></div>
+    <div class="lp-box sm"></div>
+    <div class="lp-box"></div>
+    <div class="lp-box"></div>
+  </aside>
+
+  <!-- 배경 작업 화면 자리 표시 -->
+  <div class="bg-placeholder" aria-hidden="true">
+    <div class="bp-bar"></div>
+    <div class="bp-card"></div>
+    <div class="bp-card"></div>
+    <div class="bp-card"></div>
+    <div class="bp-note">
+      <strong>시연물 5 · Polarline</strong><br/>
+      참고: <a href="https://me.muz.li/buildwithfiq/logistic-dashboard-polarline-2" target="_blank" rel="noopener">https://me.muz.li/buildwithfiq/logistic-dashboard-polarline-2</a><br/>
+      흰 카드+얇은 테두리 · 주 단추 검정 채움 · 상태 칩(정상 초록·주의 노랑·위험 빨강) · 밑줄 탭 · 대문자 구획 이름
+    </div>
+  </div>
+
+  <!-- 오른쪽 상세 패널 -->
+  <main class="panel-wrap" role="dialog" aria-label="오른쪽 상세 패널">
+    <div class="ref-banner">
+      <span><strong>시연물 5 · Polarline</strong> · 흰 카드+얇은 테두리 · 주 단추 검정 채움 · 상태 칩(정상 초록·주의 노랑·위험 빨강) · 밑줄 탭 · 대문자 구획 이름</span>
+      <a href="https://me.muz.li/buildwithfiq/logistic-dashboard-polarline-2" target="_blank" rel="noopener">참고 작품 열기 ↗</a>
+    </div>
+
+    <header class="panel-header">
+      <div class="ph-left">
+        <h1 class="ph-title" id="ph-title">현장 접수</h1>
+        <div id="ph-status"><span class="st-chip st-info">작성 중</span></div>
+      </div>
+      <button type="button" class="btn-close" aria-label="닫기">✕ 닫기</button>
+    </header>
+
+    <nav class="panel-tabs" role="tablist" aria-label="오른쪽 패널 전환">
+      <button type="button" class="p-tab active" data-tab="intake" role="tab" aria-selected="true">현장 접수</button>
+      <button type="button" class="p-tab" data-tab="review" role="tab" aria-selected="false">검수</button>
+      <button type="button" class="p-tab" data-tab="detail" role="tab" aria-selected="false">주문 상세</button>
+    </nav>
+
+    <div class="panel-body">
+      <div class="tab-pane active" id="pane-intake">
+        <div class="summary-strip">
+          <div class="sum-left">
+            <span class="sum-lbl">합계 금액</span>
+            <strong class="sum-val">$64.50</strong>
+            <span class="sum-sub">항공 일반 · 8.4 lb</span>
+          </div>
+          <div class="pay-group" role="radiogroup" aria-label="결제 수단">
+            <button type="button" class="pay-opt on">카드</button>
+            <button type="button" class="pay-opt">현금</button>
+            <button type="button" class="pay-opt">Zelle</button>
+          </div>
+        </div>
+
+        <section class="sec">
+          <div class="sec-head"><span class="sec-kicker">01 SENDER / 보내는 분</span><button type="button" class="btn-sec btn-sm"><span>수정</span></button></div>
+          <div class="fld-stack">
+            <div class="fld">
+              <label class="fld-l">전화번호</label>
+              <div class="inline-grp">
+                <input class="inp" value="470-555-0148" />
+                <button type="button" class="btn-sec"><span>회원 찾기</span></button>
+              </div>
+            </div>
+            <div class="fld">
+              <label class="fld-l">회원 선택</label>
+              <div class="chip-row">
+                <button type="button" class="m-chip on">김민준 · 스와니 (기존)</button>
+                <button type="button" class="m-chip">신규 회원</button>
+              </div>
+            </div>
+            <div class="two-grid">
+              <div class="fld"><label class="fld-l">이름</label><input class="inp" value="김민준 (Minjun Kim)" /></div>
+              <div class="fld"><label class="fld-l">상세 주소</label><input class="inp" value="Suite 204" /></div>
+            </div>
+            <div class="fld"><label class="fld-l">주소</label><input class="inp" value="3120 Peachtree Industrial Blvd" /></div>
+            <div class="tri-grid">
+              <div class="fld"><label class="fld-l">도시</label><input class="inp" value="Suwanee" /></div>
+              <div class="fld"><label class="fld-l">주</label><input class="inp" value="GA" /></div>
+              <div class="fld"><label class="fld-l">집 코드</label><input class="inp" value="30024" /></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="sec">
+          <div class="sec-head"><span class="sec-kicker">02 RECIPIENT / 받는 분</span><button type="button" class="btn-sec btn-sm"><span>수정</span></button></div>
+          <div class="fld-stack">
+            <div class="fld">
+              <label class="fld-l">예전 받는 분 목록</label>
+              <div class="rec-list">
+                <button type="button" class="rec-item on">
+                  <div class="rec-top"><strong>박서연</strong> · 010-5550-2319</div>
+                  <div class="rec-addr">부산 해운대구 센텀중앙로 78, 104동 1203호</div>
+                </button>
+                <button type="button" class="rec-item">
+                  <div class="rec-top"><strong>이도현</strong> · 010-5550-8841</div>
+                  <div class="rec-addr">서울 송파구 올림픽로 300, 201동 805호</div>
+                </button>
+              </div>
+            </div>
+            <div class="two-grid">
+              <div class="fld"><label class="fld-l">이름</label><input class="inp" value="박서연" /></div>
+              <div class="fld"><label class="fld-l">휴대폰</label><input class="inp" value="010-5550-2319" /></div>
+            </div>
+            <div class="fld">
+              <label class="fld-l">주소</label>
+              <div class="inline-grp">
+                <input class="inp" value="부산 해운대구 센텀중앙로 78" />
+                <button type="button" class="btn-sec"><span>주소 검색</span></button>
+              </div>
+            </div>
+            <div class="two-grid">
+              <div class="fld"><label class="fld-l">상세주소</label><input class="inp" value="104동 1203호" /></div>
+              <div class="fld"><label class="fld-l">통관번호</label><input class="inp mono" value="P123456789012" /></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="sec">
+          <div class="sec-head"><span class="sec-kicker">03 ITEMS / 보내는 품목</span></div>
+          <div class="fld-stack">
+            <div class="fld">
+              <label class="fld-l">과거 품목 빠른 추가</label>
+              <div class="chip-row">
+                <button type="button" class="m-chip">+ 비타민</button>
+                <button type="button" class="m-chip">+ 아동 의류</button>
+                <button type="button" class="m-chip">+ 화장품</button>
+                <button type="button" class="m-chip">+ 커피원두</button>
+              </div>
+            </div>
+            <div class="item-table">
+              <div class="item-head"><span>품목명</span><span>수량</span><span>신고가</span></div>
+              <div class="item-grid"><input class="inp" value="종합 비타민 (Centrum)" /><input class="inp num" value="2" /><input class="inp num" value="$24.00" /></div>
+              <div class="item-grid"><input class="inp" value="아동 맨투맨 티셔츠" /><input class="inp num" value="3" /><input class="inp num" value="$39.00" /></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="sec">
+          <div class="sec-head"><span class="sec-kicker">04 BOX & RATE / 박스 · 운임</span></div>
+          <div class="quad-grid">
+            <div class="fld"><label class="fld-l">무게 (lb)</label><input class="inp num" value="8.4" /></div>
+            <div class="fld"><label class="fld-l">가로 (in)</label><input class="inp num" value="16" /></div>
+            <div class="fld"><label class="fld-l">세로 (in)</label><input class="inp num" value="12" /></div>
+            <div class="fld"><label class="fld-l">높이 (in)</label><input class="inp num" value="10" /></div>
+          </div>
+          <div class="rate-readout">산출 운임 <strong>$64.50</strong> <span>(실무게 8.4 lb · 항공 일반)</span></div>
+        </section>
+        </div>
+      <div class="tab-pane" id="pane-review">
+      <div class="meta-strip">
+        <div><span class="meta-k">접수번호</span><strong class="mono">JOA-261213-042</strong></div>
+        <div><span class="meta-k">접수 시각</span><strong>12/13 11:24</strong></div>
+        <div><span class="meta-k">결제 상태</span><strong>카드 $78.00 완료</strong></div>
+      </div>
+
+      <section class="sec">
+        <div class="sec-head"><span class="sec-kicker">01 PARTIES / 보내는 분 · 받는 분</span><button type="button" class="btn-sec btn-sm"><span>수정</span></button></div>
+        <div class="kv-list">
+          <div class="kv-row"><div class="kv-k">보내는 분</div><div class="kv-v"><strong>정우진</strong> · 678-555-0192 · 2455 Pleasant Hill Rd, Duluth, GA 30096</div></div>
+          <div class="kv-row"><div class="kv-k">받는 분</div><div class="kv-v"><strong>최지민</strong> · 010-5550-7721 · 서울 강남구 테헤란로 212, 902호</div></div>
+          <div class="kv-row"><div class="kv-k">통관번호</div><div class="kv-v mono">P123456789099 <span class="st-chip st-ok">정상 일치</span></div></div>
+        </div>
+      </section>
+
+      <section class="sec">
+        <div class="sec-head"><span class="sec-kicker">02 MEASUREMENT / 실측 무게 · 박스 확인</span><button type="button" class="btn-sec btn-sm"><span>수정</span></button></div>
+        <div class="kv-list">
+          <div class="kv-row"><div class="kv-k">접수 무게</div><div class="kv-v">9.5 lb (18 × 14 × 10 in)</div></div>
+          <div class="kv-row"><div class="kv-k">실측 무게</div><div class="kv-v"><strong>10.2 lb</strong> <span class="st-chip st-warn">+0.7 lb 차이</span></div></div>
+          <div class="kv-row"><div class="kv-k">포장 상태</div><div class="kv-v">이중 테이핑 완료 · 파손 없음</div></div>
+        </div>
+      </section>
+
+      <section class="sec">
+        <div class="sec-head"><span class="sec-kicker">03 INSPECTION / 품목 · 금지품 점검</span></div>
+        <div class="kv-list">
+          <div class="kv-row"><div class="kv-k">신고 품목</div><div class="kv-v">건강보조제 4병 ($62.00), 의류 2벌 ($45.00)</div></div>
+          <div class="kv-row"><div class="kv-k">통관 기준</div><div class="kv-v">합계 $107.00 · 목록통관 가능 범위 ($200 이하)</div></div>
+          <div class="kv-row"><div class="kv-k">제한 품목</div><div class="kv-v"><span class="st-chip st-ok">이상 없음</span> 리튬배터리·액체류 미포함</div></div>
+        </div>
+      </section>
+    </div>
+      <div class="tab-pane" id="pane-detail">
+      <div class="meta-strip">
+        <div><span class="meta-k">주문번호</span><strong class="mono">JOA-261213-018</strong></div>
+        <div><span class="meta-k">접수 지점</span><strong>스와니 본점</strong></div>
+        <div><span class="meta-k">운임 합계</span><strong>$64.50 (카드)</strong></div>
+      </div>
+
+      <section class="sec">
+        <div class="sec-head"><span class="sec-kicker">01 SHIPMENT / 운송장 · 배송 현황</span></div>
+        <div class="kv-list">
+          <div class="kv-row"><div class="kv-k">운송장 번호</div><div class="kv-v mono"><strong>1Z999AA10123456784</strong> (UPS)</div></div>
+          <div class="kv-row"><div class="kv-k">현재 단계</div><div class="kv-v"><span class="st-chip st-ok">출고 대기</span> 오늘 17:00 마감 항공편 배정</div></div>
+          <div class="kv-row"><div class="kv-k">박스 규격</div><div class="kv-v">8.4 lb · 16 × 12 × 10 in (1박스)</div></div>
+        </div>
+      </section>
+
+      <section class="sec">
+        <div class="sec-head"><span class="sec-kicker">02 SENDER / 보내는 분</span><button type="button" class="btn-sec btn-sm"><span>수정</span></button></div>
+        <div class="kv-list">
+          <div class="kv-row"><div class="kv-k">이름 · 연락처</div><div class="kv-v"><strong>김민준</strong> · 470-555-0148</div></div>
+          <div class="kv-row"><div class="kv-k">주소</div><div class="kv-v">3120 Peachtree Industrial Blvd, Suite 204, Suwanee, GA 30024</div></div>
+        </div>
+      </section>
+
+      <section class="sec">
+        <div class="sec-head"><span class="sec-kicker">03 RECIPIENT / 받는 분</span><button type="button" class="btn-sec btn-sm"><span>수정</span></button></div>
+        <div class="kv-list">
+          <div class="kv-row"><div class="kv-k">이름 · 휴대폰</div><div class="kv-v"><strong>박서연</strong> · 010-5550-2319</div></div>
+          <div class="kv-row"><div class="kv-k">주소</div><div class="kv-v">부산 해운대구 센텀중앙로 78, 104동 1203호</div></div>
+          <div class="kv-row"><div class="kv-k">통관번호</div><div class="kv-v mono">P123456789012</div></div>
+        </div>
+      </section>
+
+      <section class="sec">
+        <div class="sec-head"><span class="sec-kicker">04 ITEMS / 품목 내역</span><button type="button" class="btn-sec btn-sm"><span>수정</span></button></div>
+        <div class="kv-list">
+          <div class="kv-row"><div class="kv-k">품목 1</div><div class="kv-v">종합 비타민 (Centrum) × 2 — $24.00</div></div>
+          <div class="kv-row"><div class="kv-k">품목 2</div><div class="kv-v">아동 맨투맨 티셔츠 × 3 — $39.00</div></div>
+          <div class="kv-row"><div class="kv-k">신고 합계</div><div class="kv-v"><strong>$63.00</strong> (5개 품목)</div></div>
+        </div>
+      </section>
+    </div>
+      <div class="sr-fake">가짜 자료입니다 · 조아택배 관리자 오른쪽 패널 시연물 (시연물 5 · Polarline)</div>
+    </div>
+
+    <footer class="panel-footer" id="panel-footer">
+      <div class="footer-left" id="ft-left"><button type="button" class="btn-danger">접수 취소</button></div>
+      <div class="footer-center" id="ft-center"><button type="button" class="btn-sec"><span>임시 저장</span></button></div>
+      <div class="footer-right" id="ft-right"><button type="button" class="btn-pri">결제 완료</button></div>
+    </footer>
+  </main>
+</div>
+
+<script>
+(function(){
+  const TITLES = {"intake": ["현장 접수", "<span class=\"st-chip st-info\">작성 중</span>"], "review": ["접수 검수 · #042", "<span class=\"st-chip st-warn\">검수 대기</span>"], "detail": ["주문 상세 · #018", "<span class=\"st-chip st-ok\">정상 · 출고 대기</span>"]};
+  const FOOTERS = {"intake": ["<button type=\"button\" class=\"btn-danger\">접수 취소</button>", "<button type=\"button\" class=\"btn-sec\"><span>임시 저장</span></button>", "<button type=\"button\" class=\"btn-pri\">결제 완료</button>"], "review": ["<button type=\"button\" class=\"btn-danger\">반려</button>", "<button type=\"button\" class=\"btn-sec\"><span>보류</span></button>", "<button type=\"button\" class=\"btn-pri\">검수 승인</button>"], "detail": ["<button type=\"button\" class=\"btn-danger\">주문 취소</button>", "<button type=\"button\" class=\"btn-sec\"><span>배송 조회</span></button>", "<button type=\"button\" class=\"btn-pri\">변경 저장</button>"]};
+  const tabs = document.querySelectorAll('.p-tab');
+  const panes = {
+    intake: document.getElementById('pane-intake'),
+    review: document.getElementById('pane-review'),
+    detail: document.getElementById('pane-detail')
+  };
+  tabs.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const k = btn.dataset.tab;
+      tabs.forEach(t => { t.classList.toggle('active', t === btn); t.setAttribute('aria-selected', t === btn); });
+      Object.keys(panes).forEach(pk => panes[pk].classList.toggle('active', pk === k));
+      document.getElementById('ph-title').textContent = TITLES[k][0];
+      document.getElementById('ph-status').innerHTML = TITLES[k][1];
+      document.getElementById('ft-left').innerHTML = FOOTERS[k][0];
+      document.getElementById('ft-center').innerHTML = FOOTERS[k][1];
+      document.getElementById('ft-right').innerHTML = FOOTERS[k][2];
+    });
+  });
+  document.querySelectorAll('.pay-opt').forEach(b => b.addEventListener('click', () => {
+    b.parentElement.querySelectorAll('.pay-opt').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+  }));
+  document.querySelectorAll('.rec-item').forEach(b => b.addEventListener('click', () => {
+    b.parentElement.querySelectorAll('.rec-item').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+  }));
+})();
+</script>
+</body>
+</html>
