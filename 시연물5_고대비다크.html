@@ -3,44 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>시연물 5 · 고대비 다크 — 조아택배 관리자</title>
+<title>시연물 5 · 플로팅 다크 (하단 결제 바 + 16px 카드) — 조아택배 관리자</title>
 <style>
-:root{
-
-     --bg:#0E1117;--surface:#161B22;--surface-2:#1F2630;--line:#2D3542;--line-strong:#434E5E;
-     --text:#F0F6FC;--text-2:#9FB0C3;--text-3:#7D8E9F;
-     --primary:#38BDF8;--primary-hover:#7DD3FC;--primary-ink:#091019;
-     --sec-bg:#1F2630;--sec-hover:#2B3442;--sec-border:#434E5E;--sec-ink:#E6EDF3;
-     --danger:#FB7185;--danger-bg:#33141B;--danger-border:#881337;
-     --warn:#FBBF24;--warn-bg:#32240E;--done:#34D399;--done-bg:#0F2E24;
-     --accent-soft:#1F2E3D;--radius:8px;--ctrl-h:44px;--pad:20px;--gap:16px;--font-sz:15px;
-     --card-top:1px solid var(--line);--topbar-bg:#161B22;--topbar-ink:#F0F6FC;--topbar-num:#38BDF8;--banner-bg:#090C10;--banner-link:#7DD3FC;
-     
-}
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--text);font:var(--font-sz)/1.5 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;-webkit-font-smoothing:antialiased}
-.ref-banner{background:var(--banner-bg);color:#F8FAFC;padding:9px 18px;font-size:13px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 16px}
-.ref-banner a{color:var(--banner-link);text-decoration:underline;word-break:break-all}
-.ref-banner strong{color:#FFFFFF}
+html,body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;-webkit-font-smoothing:antialiased}
+.ref-banner{background:#090C10;color:#F8FAFC;padding:8px 18px;font-size:12.5px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 16px}
+.ref-banner a{color:#7DD3FC;text-decoration:underline}
 .demo-tabs{background:#FFFFFF;color:#172033;border-bottom:1px solid #E1E7EF;padding:8px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;position:sticky;top:0;z-index:30}
-.demo-brand{font-weight:800;font-size:15px;color:#172033;display:flex;align-items:center;gap:8px}
-.demo-brand .dot{width:10px;height:10px;border-radius:3px;background:var(--primary)}
-.tab-group{display:inline-flex;background:#F1F5F9;padding:3px;border-radius:8px;border:1px solid #E2E8F0;gap:4px}
+.demo-brand{font-weight:800;font-size:15px;color:#172033}
+.tab-group{display:inline-flex;background:#F1F5F9;padding:3px;border-radius:8px;gap:4px}
 .tab-btn{height:34px;padding:0 13px;border:0;border-radius:6px;background:transparent;color:#475569;font:700 13.5px/1 inherit;cursor:pointer}
-.tab-btn[aria-selected="true"]{background:#FFFFFF;color:#172033;box-shadow:0 1px 2px rgba(15,23,42,.08)}
+.tab-btn[aria-selected="true"]{background:#FFFFFF;color:#0F172A;box-shadow:0 1px 2px rgba(15,23,42,.1)}
 
-/* === 운영 화면 그대로 고정하는 왼쪽 메뉴(6묶음 · 30px 색 그림 SVG · 접기) === */
-.app-frame{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:calc(100vh - 96px);width:100%}
+.app-frame{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:calc(100vh - 90px);width:100%}
 .app-frame.sb-collapsed{grid-template-columns:64px minmax(0,1fr)}
-.prod-sidebar{background:#FFFFFF;color:#172033;border-right:1px solid #E1E7EF;padding:10px 8px 20px;position:sticky;top:57px;align-self:start;max-height:calc(100dvh - 57px);overflow-y:auto;overflow-x:hidden;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+.prod-sidebar{background:#FFFFFF;color:#172033;border-right:1px solid #E1E7EF;padding:10px 8px 20px;position:sticky;top:53px;align-self:start;max-height:calc(100dvh - 53px);overflow-y:auto;overflow-x:hidden;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
 .prod-sb-top{display:flex;align-items:center;gap:6px;margin-bottom:8px}
 .prod-home-link{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 8px;border-radius:8px;background:#EDF4FF;color:#172033;text-decoration:none;font-size:14px;font-weight:700}
 .prod-fold-btn{flex:0 0 auto;height:36px;padding:0 9px;border-radius:6px;border:1px solid #CBD5E1;background:#F7F9FC;color:#526078;font:600 12px/1 inherit;cursor:pointer}
-.prod-fold-btn:hover{background:#E8EDF4;color:#172033}
 .prod-nav{display:grid;gap:8px}
 .prod-group{border-radius:8px;padding:8px 6px 6px;border:1px solid #E1E7EF;min-width:0}
 .prod-group h3{margin:0 0 4px;padding:0 6px;font-size:12px;font-weight:700;color:#526078}
-.prod-link{position:relative;display:flex;align-items:center;gap:10px;min-height:42px;padding:5px 8px;border-radius:6px;color:#172033;text-decoration:none;font-size:14px;font-weight:600}
+.prod-link{position:relative;display:flex;align-items:center;gap:10px;min-height:40px;padding:4px 8px;border-radius:6px;color:#172033;text-decoration:none;font-size:14px;font-weight:600}
 .prod-link:hover{background:rgba(255,255,255,.78)}
 .prod-ico{width:30px;height:30px;flex:0 0 30px;display:inline-flex;align-items:center;justify-content:center}
 .prod-ico svg{width:30px;height:30px;display:block}
@@ -62,241 +46,157 @@ html,body{margin:0;background:var(--bg);color:var(--text);font:var(--font-sz)/1.
   .prod-cnt{position:absolute;top:1px;right:1px;padding:0 4px;font-size:10px;line-height:15px;min-width:15px;text-align:center}
 }
 
-
-/* === 오른쪽 작업 화면 전용 단추 체계 (5개 시연물 공통 규칙) === */
-.btn-primary,.btn-secondary,.btn-danger{
-  display:inline-flex;align-items:center;justify-content:center;gap:6px;
-  height:var(--ctrl-h);padding:0 16px;border-radius:var(--radius);font:700 14px/1 inherit;
-  cursor:pointer;white-space:nowrap;text-decoration:none;transition:background .12s,border-color .12s
-}
-.btn-primary{background:var(--primary);color:var(--primary-ink);border:1px solid var(--primary);padding:0 22px}
-.btn-primary:hover{background:var(--primary-hover);border-color:var(--primary-hover)}
-.btn-secondary{background:var(--sec-bg);color:var(--sec-ink);border:1px solid var(--sec-border)}
-.btn-secondary:hover{background:var(--sec-hover)}
-.btn-danger{background:var(--danger-bg);color:var(--danger);border:1px solid var(--danger-border)}
-.btn-danger:hover{border-color:var(--danger)}
-
-.work-stage input,.work-stage select{
-  height:var(--ctrl-h);width:100%;padding:0 12px;border:1px solid var(--line-strong);
-  border-radius:var(--radius);background:var(--surface);color:var(--text);font:400 14px/1 inherit
-}
-.work-stage input:focus,.work-stage select:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px color-mix(in srgb,var(--primary) 18%,transparent)}
-.work-stage label{display:block;font-size:12.5px;font-weight:700;color:var(--text-2);margin:0 0 5px}
-
-.view{display:none;max-width:1120px;margin:0 auto;padding:var(--pad)}
+.view{display:none}
 .view.active{display:block}
-.card{background:var(--surface);border:1px solid var(--line);border-top:var(--card-top);border-radius:var(--radius);padding:var(--pad);margin-bottom:var(--gap)}
-.card-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
-.card-title{margin:0;font-size:16px;font-weight:800;display:flex;align-items:center;gap:8px;color:var(--text)}
-.step-num{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 6px;border-radius:6px;background:var(--accent-soft);color:var(--primary);font-size:12px;font-weight:800}
+.fake-note{text-align:center;font-size:12px;opacity:.65;margin:18px 0 8px}
 
-.intake-topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--topbar-bg);color:var(--topbar-ink);border:1px solid var(--line);border-radius:var(--radius);padding:12px 16px;margin-bottom:var(--gap)}
-.intake-total{display:flex;align-items:baseline;gap:8px}
-.intake-total span{font-size:13px;opacity:.8;font-weight:600}
-.intake-total strong{font-size:24px;font-weight:800;color:var(--topbar-num);font-variant-numeric:tabular-nums}
-.intake-pay-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.intake-pay-actions select{width:146px}
-.intake-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);align-items:start}
-.field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.field-grid-3{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;margin-top:10px}
-.field-full{grid-column:1/-1}
-.input-with-btn{display:flex;gap:8px;align-items:center}
-.input-with-btn input{flex:1;min-width:0}
-.rec-list{display:grid;gap:6px;margin-bottom:12px}
-.rec-item{display:block;width:100%;text-align:left;padding:10px 12px;border:1px solid var(--line-strong);border-radius:var(--radius);background:var(--surface-2);cursor:pointer}
-.rec-item.selected{border-color:var(--primary);background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--primary)}
-.rec-item .l1{display:block;font-weight:700;font-size:14px;color:var(--text)}
-.rec-item .l2{display:block;font-size:13px;color:var(--text-2);margin-top:2px;overflow-wrap:anywhere}
+body{background:#0B0F17;color:#F1F5F9;font-size:15px}
+.view{padding:22px 24px 96px;max-width:1100px;margin:0 auto}
+.btn-primary,.btn-secondary,.btn-danger{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 18px;border-radius:12px;font:700 14px/1 inherit;cursor:pointer;white-space:nowrap}
+.btn-primary{background:#38BDF8;color:#08101A;border:1px solid #38BDF8;padding:0 26px;box-shadow:0 0 20px rgba(56,189,248,.28)}
+.btn-primary:hover{background:#7DD3FC}
+.btn-secondary{background:rgba(255,255,255,.06);color:#E2E8F0;border:1px solid #334155}
+.btn-secondary:hover{background:rgba(255,255,255,.12)}
+.btn-danger{background:rgba(244,63,94,.14);color:#FDA4AF;border:1px solid #9F1239}
+.work-stage input,.work-stage select{height:44px;width:100%;padding:0 13px;border:1px solid #2A3447;border-radius:12px;background:#070A10;color:#F8FAFC;font:400 14px/1 inherit}
+.work-stage input:focus,.work-stage select:focus{outline:none;border-color:#38BDF8;box-shadow:0 0 0 3px rgba(56,189,248,.2)}
+.work-stage label{display:block;font-size:12.5px;font-weight:600;color:#94A3B8;margin:0 0 5px}
+.dark-card{background:#131A26;border:1px solid #222D40;border-radius:16px;padding:22px;margin-bottom:16px}
+.dark-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.dark-hd h2{margin:0;font-size:17px;font-weight:800;color:#fff;display:flex;align-items:center;gap:8px}
+.glow-num{background:rgba(56,189,248,.16);color:#7DD3FC;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:800}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.g3{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;margin-top:12px}
+.full{grid-column:1/-1}
+.in-btn{display:flex;gap:8px}.in-btn input{flex:1;min-width:0}
+.rec-item{display:block;width:100%;text-align:left;padding:12px 14px;border:1px solid #2A3447;border-radius:12px;background:#0E1420;margin-bottom:8px;cursor:pointer}
+.rec-item.sel{border-color:#38BDF8;background:rgba(56,189,248,.1)}
+.rec-item b{display:block;font-size:14.5px;color:#fff}.rec-item span{display:block;font-size:13px;color:#94A3B8;margin-top:2px;overflow-wrap:anywhere}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
-.chip{height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface-2);color:var(--text);font:600 13px/1 inherit;cursor:pointer}
-.chip:hover{border-color:var(--primary);color:var(--primary)}
-.item-table{width:100%;border-collapse:collapse}
-.item-table th,.item-table td{padding:7px;border-bottom:1px solid var(--line);text-align:left;font-size:14px}
-.item-table th{color:var(--text-2);font-size:12px;font-weight:700;background:var(--surface-2)}
+.chip{height:34px;padding:0 13px;border-radius:999px;border:1px solid #334155;background:#0E1420;color:#E2E8F0;font:600 13px/1 inherit;cursor:pointer}
+table{width:100%;border-collapse:collapse}th,td{padding:8px;border-bottom:1px solid #222D40;text-align:left;font-size:14px}th{color:#94A3B8;font-size:12px}
+/* 화면 아래 떠 있는 플로팅 결제 바 */
+.float-dock{position:sticky;bottom:16px;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:rgba(19,26,38,.94);backdrop-filter:blur(12px);border:1px solid #38BDF8;border-radius:16px;padding:12px 18px;box-shadow:0 12px 32px rgba(0,0,0,.55)}
+.float-dock strong{font-size:26px;font-weight:800;color:#38BDF8}
+.dock-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.dock-right select{width:146px}
+.badge{display:inline-flex;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700}
+.b-warn{background:rgba(251,191,36,.16);color:#FBBF24}.b-done{background:rgba(52,211,153,.16);color:#34D399}
+.q-row{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid #222D40;gap:10px}.q-row:last-child{border-bottom:0}
+.danger-sep{margin-left:10px;padding-left:10px;border-left:1px solid #334155}
+@media (max-width:960px){.g2{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:768px){.view{padding:14px 14px 96px}.g3{grid-template-columns:minmax(0,1fr)}.danger-sep{margin-left:0;padding-left:0;border-left:0}}
 
-.detail-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:var(--gap);background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
-.detail-id{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.detail-id h1{margin:0;font-size:21px;font-weight:800;color:var(--text)}
-.badge{display:inline-flex;align-items:center;padding:4px 10px;border-radius:6px;font-size:12px;font-weight:700}
-.badge.warn{background:var(--warn-bg);color:var(--warn)}
-.badge.done{background:var(--done-bg);color:var(--done)}
-.detail-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.detail-actions .danger-sep{margin-left:10px;padding-left:10px;border-left:1px solid var(--line)}
-.info-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
-.kv{display:grid;grid-template-columns:88px 1fr;gap:8px 12px;margin:0;font-size:14px}
-.kv dt{color:var(--text-2);font-weight:600}
-.kv dd{margin:0;color:var(--text);overflow-wrap:anywhere}
-
-.home-hero{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:var(--gap)}
-.home-hero h1{margin:0;font-size:21px;font-weight:800;color:var(--text)}
-.home-panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
-.queue-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
-.queue-row:last-child{border-bottom:0}
-.queue-row b{display:block;font-size:14px;color:var(--text)}
-.queue-row small{color:var(--text-2);font-size:13px}
-.fake-note{text-align:center;color:var(--text-3);font-size:12px;margin:18px 0 6px}
-
-@media (max-width:1060px){.intake-grid,.info-grid,.home-panels{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:768px){
-  .view{padding:14px}
-  .field-grid,.field-grid-3{grid-template-columns:minmax(0,1fr)}
-  .detail-actions .danger-sep{margin-left:0;padding-left:0;border-left:0}
-}
 </style>
 </head>
 <body>
 <div class="ref-banner">
-  <div><strong>시연물 5 · 고대비 다크</strong> — 참고: <a href="https://dribbble.com/shots/25666105-Minimal-Clean-Dark-Mode-Dashboard-UI" target="_blank" rel="noopener">Dribbble #25666105 (Minimal & Clean Dark Mode Dashboard)</a></div>
-  <div>가져온 점: 깊은 차콜 작업 영역 + 또렷한 카드 경계 + 스카이 블루 단일 주 단추의 야간·고대비형 (왼쪽 메뉴는 운영 화면 그대로)</div>
+  <div><strong>시연물 5 · 플로팅 다크 (하단 결제 바 + 16px 카드)</strong> — 참고: <a href="https://dribbble.com/shots/25666105-Minimal-Clean-Dark-Mode-Dashboard-UI" target="_blank" rel="noopener">Dribbble #25666105</a></div>
+  <div>가져온 점: 깊은 차콜 16px 큰 둥근 카드 + 화면 아래 떠 있는 플로팅 결제 바 + 스카이 블루 단추</div>
 </div>
-
 <header class="demo-tabs">
-  <div class="demo-brand"><span class="dot"></span>조아택배 관리자 · 시연물 5 · 고대비 다크</div>
-  <div class="tab-group" role="tablist" aria-label="시연 화면 고르기">
+  <div class="demo-brand">조아택배 관리자 · 시연물 5 · 플로팅 다크 (하단 결제 바 + 16px 카드)</div>
+  <div class="tab-group" role="tablist">
     <button type="button" class="tab-btn" role="tab" aria-selected="true" data-view="v-intake">① 현장 접수</button>
     <button type="button" class="tab-btn" role="tab" aria-selected="false" data-view="v-detail">② 주문 상세</button>
     <button type="button" class="tab-btn" role="tab" aria-selected="false" data-view="v-home">③ 첫 화면</button>
   </div>
 </header>
-
 <div class="app-frame" id="app-frame">
   <aside class="prod-sidebar" id="prod-sidebar" aria-label="운영 왼쪽 메뉴(고정)">
   <div class="prod-sb-top">
     <a class="prod-home-link" href="#" title="작업 공간"><span class="prod-ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="30" height="30"><rect x="2" y="2" width="28" height="28" rx="6" fill="#2563EB"/><rect x="6" y="6" width="9" height="9" rx="2" fill="#FFFFFF"/><rect x="17" y="6" width="9" height="9" rx="2" fill="#93C5FD"/><rect x="6" y="17" width="9" height="9" rx="2" fill="#FDE047"/><rect x="17" y="17" width="9" height="9" rx="2" fill="#34D399"/></svg></span><span class="prod-lbl">작업 공간</span></a>
-    <button type="button" class="prod-fold-btn" id="prod-fold-btn" aria-expanded="true" title="메뉴 접기/펼치기">접기</button>
+    <button type="button" class="prod-fold-btn" id="prod-fold-btn" aria-expanded="true">접기</button>
   </div>
-  <nav class="prod-nav" aria-label="업무 메뉴 6묶음">
-    <section class="prod-group" style="background:#EDF4FF"><h3>홈</h3><a class="prod-link" href="#" title="접수 문의"><span class="prod-ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="30" height="30"><path d="M4 7a4 4 0 0 1 4-4h16a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H13l-6 5v-5H8a4 4 0 0 1-4-4V7z" fill="#3B82F6"/><rect x="9" y="9" width="14" height="2.6" rx="1.3" fill="#FFFFFF"/><rect x="9" y="14" width="10" height="2.6" rx="1.3" fill="#DBEAFE"/><circle cx="24" cy="7" r="4" fill="#F59E0B"/></svg></span><span class="prod-lbl">접수 문의</span></a></section><section class="prod-group" style="background:#ECFDF5"><h3>현장 접수</h3><a class="prod-link" href="#" title="고객 찾기"><span class="prod-ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="30" height="30"><circle cx="13.5" cy="13.5" r="9.5" fill="#2563EB"/><circle cx="13.5" cy="13.5" r="6.2" fill="#DBEAFE"/><path d="M10.5 11.5a4 4 0 0 1 4.5-1.5" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/><path d="M20.5 20.5l7.5 7.5" stroke="#EA580C" stroke-width="4.5" stroke-linecap="round"/></svg></span><span class="prod-lbl">고객 찾기</span></a><a class="prod-link" href="#" title="플러스 가입"><span class="prod-ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="30" height="30"><circle cx="16" cy="16" r="13.5" fill="#2563EB"/><path d="M16 6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L16 20.9 10.1 24l1.2-6.5-4.8-4.6 6.6-.9L16 6z" fill="#FACC15"/></svg></span><span class="prod-lbl">플러스 가입</span></a></section><section class="prod-group" style="background:#F3EEFF"><h3>접수 관리</h3><a class="prod-link" href="#" title="접수 확인"><span class="prod-ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="30" height="30"><rect x="3" y="8" width="22" height="19" rx="3" fill="#D97706"/><path d="M3 11l11-6 11 6H3z" fill="#FCD34D"/><rect x="12" y="8" width="4" height="8" fill="#FEF3C7"/><circle cx="23.5" cy="22.5" r="6.5" fill="#16796F"/><path d="M20.5 22.5l2 2 4-4" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="prod-lbl">접수 확인</span><strong class="prod-cnt">6</strong></a><a class="prod-link" href="#" title="접수 검수"><span class="prod-ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="30" height="30"><rect x="4" y="4" width="20" height="25" rx="4" fill="#7C3AED"/><rect x="7" y="8" width="14" height="18" rx="2" fill="#FFFFFF"/><rect x="10" y="2" width="8" height="4.5" rx="2" fill="#4C1D95"/><rect x="9.5" y="11" width="9" height="2.2" rx="1" fill="#C4B5FD"/><rect x="9.5" y="15.5" width="6.5" height="2.2" rx="1" fill="#C4B5FD"/><circle cx="22" cy="22" r="5.5" fill="#F59E0B"/><circle cx="22" cy="22" r="2.8" fill="#FEF3C7"/><path d="M26 26l3.5 3.5" stroke="#B45309" stroke-width="3" stroke-linecap="round"/></svg></span><span class="prod-lbl">접수 검수</span><strong class="prod-cnt">3</strong></a><a class="prod-link" href="#" title="통관 회신"><span class="prod-ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="30" height="30"><rect x="4" y="3" width="20" height="26" rx="3" fill="#0D9488"/><rect x="7" y="6" width="14" height="20" rx="1.5" fill="#FFFFFF"/><rect x="9.5" y="9" width="9" height="2.2" rx="1" fill="#0F766E"/><rect x="9.5" y="13.5" width="9" height="2.2" rx="1" fill="#99F6E4"/><circle cx="22" cy="22" r="6" fill="#2563EB"/><circle cx="22" cy="22" r="3" fill="none" stroke="#FFFFFF" stroke-width="1.8"/></svg></span><span class="prod-lbl">통관 회신</span></a></section><section class="prod-group" style="background:#FFF4E5"><h3>출고·운송장</h3><a class="prod-link" href="#" title="출고대기"><span class="prod-ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="30" height="30"><rect x="3" y="15" width="13" height="12" rx="2" fill="#D97706"/><rect x="8" y="15" width="3" height="5" fill="#FEF3C7"/><rect x="16" y="15" width="13" height="12" rx="2" fill="#B45309"/><rect x="21" y="15" width="3" height="5" fill="#FDE68A"/><rect x="9" y="4" width="14" height="11" rx="2" fill="#F59E0B"/><rect x="14.5" y="4" width="3" height="5" fill="#FEF3C7"/><rect x="2" y="27" width="28" height="3" rx="1.5" fill="#1D4ED8"/></svg></span><span class="prod-lbl">출고대기</span><strong class="prod-cnt">2</strong></a><a class="prod-link" href="#" title="운송장 등록"><span class="prod-ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="30" height="30"><rect x="3" y="4" width="26" height="24" rx="3.5" fill="#1E293B"/><rect x="5" y="6" width="22" height="20" rx="2" fill="#FFFFFF"/><rect x="5" y="6" width="22" height="5.5" rx="1" fill="#2563EB"/><rect x="7.5" y="14" width="2" height="9.5" fill="#0F172A"/><rect x="11" y="14" width="1.4" height="9.5" fill="#0F172A"/><rect x="14" y="14" width="2.6" height="9.5" fill="#0F172A"/><rect x="18" y="14" width="1.5" height="9.5" fill="#0F172A"/><rect x="21" y="14" width="3" height="9.5" fill="#0F172A"/></svg></span><span class="prod-lbl">운송장 등록</span></a><a class="prod-link" href="#" title="출고 이력"><span class="prod-ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="30" height="30"><circle cx="16" cy="16" r="14" fill="#DBEAFE"/><path d="M27.5 8.5c.8-.8 1.5-2.6.2-3.8-1.2-1.2-3-.5-3.8.3l-5.2 5.2-11.5-2.8-2.4 2.4 9.5 4.9-4.5 4.5-3.3-.6-1.8 1.8 4.4 2.1 2.1 4.4 1.8-1.8-.6-3.3 4.5-4.5 4.9 9.5 2.4-2.4-2.8-11.5 5.1-4.4z" fill="#1D4ED8"/></svg></span><span class="prod-lbl">출고 이력</span></a><a class="prod-link" href="#" title="취소 이력"><span class="prod-ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="30" height="30"><rect x="4" y="6" width="19" height="19" rx="3" fill="#CBD5E1"/><rect x="11" y="6" width="5" height="6" fill="#94A3B8"/><circle cx="22.5" cy="22.5" r="7" fill="#C53B4D"/><path d="M19.5 19.5l6 6M25.5 19.5l-6 6" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/></svg></span><span class="prod-lbl">취소 이력</span></a><a class="prod-link" href="#" title="마감 시각"><span class="prod-ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="30" height="30"><circle cx="16" cy="17" r="12.5" fill="#EA580C"/><circle cx="16" cy="17" r="9.5" fill="#FFFFFF"/><path d="M16 11v6l4.5 2.5" fill="none" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="12" y="2" width="8" height="3" rx="1.5" fill="#B45309"/></svg></span><span class="prod-lbl">마감 시각</span></a></section><section class="prod-group" style="background:#E8F8F7"><h3>기타 배송</h3><a class="prod-link" href="#" title="역배송"><span class="prod-ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="30" height="30"><rect x="10" y="12" width="18" height="16" rx="3" fill="#7C3AED"/><rect x="17" y="12" width="4" height="6" fill="#DDD6FE"/><path d="M14 9H7.5l3.5-3.5-2-2L2.5 10l6.5 6.5 2-2L7.5 11H14a4 4 0 0 1 4 4v1h3v-1a7 7 0 0 0-7-6z" fill="#F59E0B"/></svg></span><span class="prod-lbl">역배송</span><strong class="prod-cnt">1</strong></a><a class="prod-link" href="#" title="타주택배"><span class="prod-ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="30" height="30"><rect x="2" y="9" width="18" height="14" rx="2.5" fill="#D97706"/><path d="M20 13h6.5l3.5 4.5V23H20V13z" fill="#2563EB"/><rect x="22" y="15" width="4.5" height="3.5" rx="0.8" fill="#DBEAFE"/><circle cx="9" cy="24.5" r="3.5" fill="#1E293B"/><circle cx="9" cy="24.5" r="1.4" fill="#E2E8F0"/><circle cx="24" cy="24.5" r="3.5" fill="#1E293B"/><circle cx="24" cy="24.5" r="1.4" fill="#E2E8F0"/></svg></span><span class="prod-lbl">타주택배</span></a><a class="prod-link" href="#" title="타주 입고"><span class="prod-ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="30" height="30"><path d="M3 13L16 4l13 9v15H3V13z" fill="#0F766E"/><rect x="8" y="15" width="16" height="13" rx="1.5" fill="#FFFFFF"/><rect x="11" y="18" width="10" height="10" rx="1.5" fill="#F59E0B"/><path d="M16 10v6m-3-2.5L16 16l3-2.5" fill="none" stroke="#FEF08A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="prod-lbl">타주 입고</span></a></section><section class="prod-group" style="background:#F1F5F9"><h3>설정·정산</h3><a class="prod-link" href="#" title="관리 설정"><span class="prod-ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="30" height="30"><path d="M13.5 3h5l1 3.3 2.8 1.6 3.3-.9 2.5 4.3-2.4 2.4v3.2l2.4 2.4-2.5 4.3-3.3-.9-2.8 1.6-1 3.3h-5l-1-3.3-2.8-1.6-3.3.9-2.5-4.3 2.4-2.4v-3.2L3.9 11.3 6.4 7l3.3.9 2.8-1.6L13.5 3z" fill="#475569"/><circle cx="16" cy="16" r="5.5" fill="#F59E0B"/><circle cx="16" cy="16" r="2.5" fill="#FFFFFF"/></svg></span><span class="prod-lbl">관리 설정</span></a><a class="prod-link" href="#" title="안내 문구"><span class="prod-ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="30" height="30"><path d="M6 13h6l12-6v18l-12-6H6a3 3 0 0 1-3-3v0a3 3 0 0 1 3-3z" fill="#EA580C"/><rect x="8" y="19" width="4" height="7" rx="1.5" fill="#1E293B"/><path d="M26 12c2 1.5 2 6.5 0 8" fill="none" stroke="#F59E0B" stroke-width="2.4" stroke-linecap="round"/></svg></span><span class="prod-lbl">안내 문구</span></a><a class="prod-link" href="#" title="포인트"><span class="prod-ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="30" height="30"><circle cx="16" cy="16" r="13" fill="#D97706"/><circle cx="16" cy="16" r="10.2" fill="#FACC15"/><text x="16" y="21.5" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="800" fill="#92400E">P</text></svg></span><span class="prod-lbl">포인트</span></a><a class="prod-link" href="#" title="거래처 잔액"><span class="prod-ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="30" height="30"><rect x="3" y="7" width="26" height="20" rx="4" fill="#16796F"/><rect x="19" y="13" width="10" height="8" rx="2.5" fill="#0F524B"/><circle cx="23.5" cy="17" r="2" fill="#FACC15"/><rect x="6" y="4" width="16" height="4" rx="2" fill="#34D399"/></svg></span><span class="prod-lbl">거래처 잔액</span></a><a class="prod-link" href="#" title="비밀번호 바꾸기"><span class="prod-ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="30" height="30"><path d="M10.5 14v-3.5a5.5 5.5 0 0 1 11 0V14" fill="none" stroke="#475569" stroke-width="3.2" stroke-linecap="round"/><rect x="6" y="13.5" width="20" height="15" rx="3.5" fill="#F59E0B"/><circle cx="16" cy="20" r="2.2" fill="#1E293B"/><rect x="15" y="21" width="2" height="4" rx="1" fill="#1E293B"/></svg></span><span class="prod-lbl">비밀번호 바꾸기</span></a></section>
-  </nav>
+  <nav class="prod-nav" aria-label="업무 메뉴 6묶음"><section class="prod-group" style="background:#EDF4FF"><h3>홈</h3><a class="prod-link" href="#" title="접수 문의"><span class="prod-ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="30" height="30"><path d="M4 7a4 4 0 0 1 4-4h16a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H13l-6 5v-5H8a4 4 0 0 1-4-4V7z" fill="#3B82F6"/><rect x="9" y="9" width="14" height="2.6" rx="1.3" fill="#FFFFFF"/><rect x="9" y="14" width="10" height="2.6" rx="1.3" fill="#DBEAFE"/><circle cx="24" cy="7" r="4" fill="#F59E0B"/></svg></span><span class="prod-lbl">접수 문의</span></a></section><section class="prod-group" style="background:#ECFDF5"><h3>현장 접수</h3><a class="prod-link" href="#" title="고객 찾기"><span class="prod-ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="30" height="30"><circle cx="13.5" cy="13.5" r="9.5" fill="#2563EB"/><circle cx="13.5" cy="13.5" r="6.2" fill="#DBEAFE"/><path d="M10.5 11.5a4 4 0 0 1 4.5-1.5" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/><path d="M20.5 20.5l7.5 7.5" stroke="#EA580C" stroke-width="4.5" stroke-linecap="round"/></svg></span><span class="prod-lbl">고객 찾기</span></a><a class="prod-link" href="#" title="플러스 가입"><span class="prod-ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="30" height="30"><circle cx="16" cy="16" r="13.5" fill="#2563EB"/><path d="M16 6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L16 20.9 10.1 24l1.2-6.5-4.8-4.6 6.6-.9L16 6z" fill="#FACC15"/></svg></span><span class="prod-lbl">플러스 가입</span></a></section><section class="prod-group" style="background:#F3EEFF"><h3>접수 관리</h3><a class="prod-link" href="#" title="접수 확인"><span class="prod-ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="30" height="30"><rect x="3" y="8" width="22" height="19" rx="3" fill="#D97706"/><path d="M3 11l11-6 11 6H3z" fill="#FCD34D"/><rect x="12" y="8" width="4" height="8" fill="#FEF3C7"/><circle cx="23.5" cy="22.5" r="6.5" fill="#16796F"/><path d="M20.5 22.5l2 2 4-4" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="prod-lbl">접수 확인</span><strong class="prod-cnt">6</strong></a><a class="prod-link" href="#" title="접수 검수"><span class="prod-ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="30" height="30"><rect x="4" y="4" width="20" height="25" rx="4" fill="#7C3AED"/><rect x="7" y="8" width="14" height="18" rx="2" fill="#FFFFFF"/><rect x="10" y="2" width="8" height="4.5" rx="2" fill="#4C1D95"/><rect x="9.5" y="11" width="9" height="2.2" rx="1" fill="#C4B5FD"/><rect x="9.5" y="15.5" width="6.5" height="2.2" rx="1" fill="#C4B5FD"/><circle cx="22" cy="22" r="5.5" fill="#F59E0B"/><circle cx="22" cy="22" r="2.8" fill="#FEF3C7"/><path d="M26 26l3.5 3.5" stroke="#B45309" stroke-width="3" stroke-linecap="round"/></svg></span><span class="prod-lbl">접수 검수</span><strong class="prod-cnt">3</strong></a><a class="prod-link" href="#" title="통관 회신"><span class="prod-ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="30" height="30"><rect x="4" y="3" width="20" height="26" rx="3" fill="#0D9488"/><rect x="7" y="6" width="14" height="20" rx="1.5" fill="#FFFFFF"/><rect x="9.5" y="9" width="9" height="2.2" rx="1" fill="#0F766E"/><rect x="9.5" y="13.5" width="9" height="2.2" rx="1" fill="#99F6E4"/><circle cx="22" cy="22" r="6" fill="#2563EB"/><circle cx="22" cy="22" r="3" fill="none" stroke="#FFFFFF" stroke-width="1.8"/></svg></span><span class="prod-lbl">통관 회신</span></a></section><section class="prod-group" style="background:#FFF4E5"><h3>출고·운송장</h3><a class="prod-link" href="#" title="출고대기"><span class="prod-ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="30" height="30"><rect x="3" y="15" width="13" height="12" rx="2" fill="#D97706"/><rect x="8" y="15" width="3" height="5" fill="#FEF3C7"/><rect x="16" y="15" width="13" height="12" rx="2" fill="#B45309"/><rect x="21" y="15" width="3" height="5" fill="#FDE68A"/><rect x="9" y="4" width="14" height="11" rx="2" fill="#F59E0B"/><rect x="14.5" y="4" width="3" height="5" fill="#FEF3C7"/><rect x="2" y="27" width="28" height="3" rx="1.5" fill="#1D4ED8"/></svg></span><span class="prod-lbl">출고대기</span><strong class="prod-cnt">2</strong></a><a class="prod-link" href="#" title="운송장 등록"><span class="prod-ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="30" height="30"><rect x="3" y="4" width="26" height="24" rx="3.5" fill="#1E293B"/><rect x="5" y="6" width="22" height="20" rx="2" fill="#FFFFFF"/><rect x="5" y="6" width="22" height="5.5" rx="1" fill="#2563EB"/><rect x="7.5" y="14" width="2" height="9.5" fill="#0F172A"/><rect x="11" y="14" width="1.4" height="9.5" fill="#0F172A"/><rect x="14" y="14" width="2.6" height="9.5" fill="#0F172A"/><rect x="18" y="14" width="1.5" height="9.5" fill="#0F172A"/><rect x="21" y="14" width="3" height="9.5" fill="#0F172A"/></svg></span><span class="prod-lbl">운송장 등록</span></a><a class="prod-link" href="#" title="출고 이력"><span class="prod-ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="30" height="30"><circle cx="16" cy="16" r="14" fill="#DBEAFE"/><path d="M27.5 8.5c.8-.8 1.5-2.6.2-3.8-1.2-1.2-3-.5-3.8.3l-5.2 5.2-11.5-2.8-2.4 2.4 9.5 4.9-4.5 4.5-3.3-.6-1.8 1.8 4.4 2.1 2.1 4.4 1.8-1.8-.6-3.3 4.5-4.5 4.9 9.5 2.4-2.4-2.8-11.5 5.1-4.4z" fill="#1D4ED8"/></svg></span><span class="prod-lbl">출고 이력</span></a><a class="prod-link" href="#" title="취소 이력"><span class="prod-ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="30" height="30"><rect x="4" y="6" width="19" height="19" rx="3" fill="#CBD5E1"/><rect x="11" y="6" width="5" height="6" fill="#94A3B8"/><circle cx="22.5" cy="22.5" r="7" fill="#C53B4D"/><path d="M19.5 19.5l6 6M25.5 19.5l-6 6" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/></svg></span><span class="prod-lbl">취소 이력</span></a><a class="prod-link" href="#" title="마감 시각"><span class="prod-ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="30" height="30"><circle cx="16" cy="17" r="12.5" fill="#EA580C"/><circle cx="16" cy="17" r="9.5" fill="#FFFFFF"/><path d="M16 11v6l4.5 2.5" fill="none" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="12" y="2" width="8" height="3" rx="1.5" fill="#B45309"/></svg></span><span class="prod-lbl">마감 시각</span></a></section><section class="prod-group" style="background:#E8F8F7"><h3>기타 배송</h3><a class="prod-link" href="#" title="역배송"><span class="prod-ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="30" height="30"><rect x="10" y="12" width="18" height="16" rx="3" fill="#7C3AED"/><rect x="17" y="12" width="4" height="6" fill="#DDD6FE"/><path d="M14 9H7.5l3.5-3.5-2-2L2.5 10l6.5 6.5 2-2L7.5 11H14a4 4 0 0 1 4 4v1h3v-1a7 7 0 0 0-7-6z" fill="#F59E0B"/></svg></span><span class="prod-lbl">역배송</span><strong class="prod-cnt">1</strong></a><a class="prod-link" href="#" title="타주택배"><span class="prod-ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="30" height="30"><rect x="2" y="9" width="18" height="14" rx="2.5" fill="#D97706"/><path d="M20 13h6.5l3.5 4.5V23H20V13z" fill="#2563EB"/><rect x="22" y="15" width="4.5" height="3.5" rx="0.8" fill="#DBEAFE"/><circle cx="9" cy="24.5" r="3.5" fill="#1E293B"/><circle cx="9" cy="24.5" r="1.4" fill="#E2E8F0"/><circle cx="24" cy="24.5" r="3.5" fill="#1E293B"/><circle cx="24" cy="24.5" r="1.4" fill="#E2E8F0"/></svg></span><span class="prod-lbl">타주택배</span></a><a class="prod-link" href="#" title="타주 입고"><span class="prod-ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="30" height="30"><path d="M3 13L16 4l13 9v15H3V13z" fill="#0F766E"/><rect x="8" y="15" width="16" height="13" rx="1.5" fill="#FFFFFF"/><rect x="11" y="18" width="10" height="10" rx="1.5" fill="#F59E0B"/><path d="M16 10v6m-3-2.5L16 16l3-2.5" fill="none" stroke="#FEF08A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="prod-lbl">타주 입고</span></a></section><section class="prod-group" style="background:#F1F5F9"><h3>설정·정산</h3><a class="prod-link" href="#" title="관리 설정"><span class="prod-ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="30" height="30"><path d="M13.5 3h5l1 3.3 2.8 1.6 3.3-.9 2.5 4.3-2.4 2.4v3.2l2.4 2.4-2.5 4.3-3.3-.9-2.8 1.6-1 3.3h-5l-1-3.3-2.8-1.6-3.3.9-2.5-4.3 2.4-2.4v-3.2L3.9 11.3 6.4 7l3.3.9 2.8-1.6L13.5 3z" fill="#475569"/><circle cx="16" cy="16" r="5.5" fill="#F59E0B"/><circle cx="16" cy="16" r="2.5" fill="#FFFFFF"/></svg></span><span class="prod-lbl">관리 설정</span></a><a class="prod-link" href="#" title="안내 문구"><span class="prod-ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="30" height="30"><path d="M6 13h6l12-6v18l-12-6H6a3 3 0 0 1-3-3v0a3 3 0 0 1 3-3z" fill="#EA580C"/><rect x="8" y="19" width="4" height="7" rx="1.5" fill="#1E293B"/><path d="M26 12c2 1.5 2 6.5 0 8" fill="none" stroke="#F59E0B" stroke-width="2.4" stroke-linecap="round"/></svg></span><span class="prod-lbl">안내 문구</span></a><a class="prod-link" href="#" title="포인트"><span class="prod-ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="30" height="30"><circle cx="16" cy="16" r="13" fill="#D97706"/><circle cx="16" cy="16" r="10.2" fill="#FACC15"/><text x="16" y="21.5" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="800" fill="#92400E">P</text></svg></span><span class="prod-lbl">포인트</span></a><a class="prod-link" href="#" title="거래처 잔액"><span class="prod-ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="30" height="30"><rect x="3" y="7" width="26" height="20" rx="4" fill="#16796F"/><rect x="19" y="13" width="10" height="8" rx="2.5" fill="#0F524B"/><circle cx="23.5" cy="17" r="2" fill="#FACC15"/><rect x="6" y="4" width="16" height="4" rx="2" fill="#34D399"/></svg></span><span class="prod-lbl">거래처 잔액</span></a><a class="prod-link" href="#" title="비밀번호 바꾸기"><span class="prod-ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="30" height="30"><path d="M10.5 14v-3.5a5.5 5.5 0 0 1 11 0V14" fill="none" stroke="#475569" stroke-width="3.2" stroke-linecap="round"/><rect x="6" y="13.5" width="20" height="15" rx="3.5" fill="#F59E0B"/><circle cx="16" cy="20" r="2.2" fill="#1E293B"/><rect x="15" y="21" width="2" height="4" rx="1" fill="#1E293B"/></svg></span><span class="prod-lbl">비밀번호 바꾸기</span></a></section></nav>
   <div class="prod-sb-foot">
     <a class="prod-link" href="#" title="할 일"><span class="prod-ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="30" height="30"><rect x="5" y="5" width="22" height="25" rx="4" fill="#F59E0B"/><rect x="8" y="9" width="16" height="18" rx="2" fill="#FFFFFF"/><rect x="11" y="2" width="10" height="5" rx="2" fill="#B45309"/><path d="M10.5 14.5l2 2 4-4" fill="none" stroke="#16796F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="18" y="13.5" width="4.5" height="2" rx="1" fill="#64748B"/><path d="M10.5 21.5l2 2 4-4" fill="none" stroke="#16796F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="18" y="20.5" width="4.5" height="2" rx="1" fill="#64748B"/></svg></span><span class="prod-lbl">할 일</span><strong class="prod-cnt">9</strong></a>
   </div>
 </aside>
   <div class="work-stage">
-    <!-- 1) 현장 접수 -->
-    <main id="v-intake" class="view active">
-      <div class="intake-topbar">
-        <div class="intake-total"><span>합계</span><strong>$48.00</strong></div>
-        <div class="intake-pay-actions">
-          <select aria-label="결제 수단"><option selected>카드</option><option>현금</option><option>Zelle</option></select>
-          <button type="button" class="btn-primary">결제 완료</button>
-          <button type="button" class="btn-secondary">닫기</button>
-        </div>
+    
+<main id="v-intake" class="view active">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+    <h1 style="margin:0;font-size:21px;color:#fff">현장 접수</h1>
+    <button type="button" class="btn-secondary">닫기</button>
+  </div>
+  <div class="g2" style="align-items:start">
+    <section class="dark-card">
+      <div class="dark-hd"><h2><span class="glow-num">01</span>보내는 분</h2><button type="button" class="btn-secondary">수정</button></div>
+      <div class="g2">
+        <div><label>전화번호</label><input value="470-555-0199"></div>
+        <div><label>회원 선택</label><select><option selected>김스와니 · GA-1042</option></select></div>
+        <div class="full"><label>이름</label><input value="김스와니"></div>
+        <div class="full"><label>주소</label><input value="3131 Lawrenceville Suwanee Rd"></div>
+        <div class="full"><label>상세</label><input value="Suite A1"></div>
       </div>
+      <div class="g3"><div><label>도시</label><input value="Suwanee"></div><div><label>주</label><select><option selected>GA</option></select></div><div><label>집 코드</label><input value="30024"></div></div>
+    </section>
+    <section class="dark-card">
+      <div class="dark-hd"><h2><span class="glow-num">02</span>받는 분</h2></div>
+      <button type="button" class="rec-item sel"><b>이부산 · 010-5555-0102</b><span>부산광역시 해운대구 센텀중앙로 97 센텀스카이비즈 A동 1502호</span></button>
+      <button type="button" class="rec-item"><b>박서울 · 010-5555-0101</b><span>서울특별시 강남구 테헤란로 152, 21층 2104호</span></button>
+      <div class="g2" style="margin-top:12px">
+        <div><label>이름</label><input value="이부산"></div>
+        <div><label>휴대폰</label><input value="010-5555-0102"></div>
+        <div class="full"><label>주소</label><div class="in-btn"><input value="부산광역시 해운대구 센텀중앙로 97 센텀스카이비즈 A동 1502호" readonly><button type="button" class="btn-secondary">주소 검색</button></div></div>
+        <div><label>상세주소</label><input value="경비실 보관"></div>
+        <div><label>통관번호</label><input value="P999900000102"></div>
+      </div>
+    </section>
+  </div>
+  <section class="dark-card">
+    <div class="dark-hd"><h2><span class="glow-num">03</span>보내는 품목</h2></div>
+    <div class="chips"><button type="button" class="chip">VITAMIN</button><button type="button" class="chip">CANDY</button><button type="button" class="chip">COFFEE</button><button type="button" class="chip">CHOCOLATE</button><button type="button" class="chip">DOCUMENT</button></div>
+    <table><thead><tr><th>품명</th><th style="width:90px">수량</th><th style="width:120px">단가 ($)</th></tr></thead>
+    <tbody><tr><td><input value="VITAMIN"></td><td><input value="2"></td><td><input value="18.00"></td></tr>
+    <tr><td><input value="CANDY"></td><td><input value="3"></td><td><input value="4.00"></td></tr></tbody></table>
+  </section>
+  <div class="float-dock">
+    <div><span style="font-size:12px;color:#94A3B8;display:block">결제 합계</span><strong>$48.00</strong></div>
+    <div class="dock-right">
+      <select aria-label="결제 수단"><option selected>카드</option><option>현금</option><option>Zelle</option></select>
+      <button type="button" class="btn-primary">결제 완료</button>
+    </div>
+  </div>
+  <p class="fake-note">시연용 가짜 자료입니다</p>
+</main>
 
-      <div class="intake-grid">
-        <section class="card">
-          <div class="card-hd">
-            <h2 class="card-title"><span class="step-num">01</span>보내는 분 (미국)</h2>
-            <button type="button" class="btn-secondary">수정</button>
-          </div>
-          <div class="field-grid">
-            <div><label>전화번호</label><input value="470-555-0199"></div>
-            <div><label>회원 선택</label><select><option selected>김스와니 · GA-1042</option><option>새 회원</option></select></div>
-            <div class="field-full"><label>이름</label><input value="김스와니"></div>
-            <div class="field-full"><label>주소</label><input value="3131 Lawrenceville Suwanee Rd"></div>
-            <div class="field-full"><label>상세</label><input value="Suite A1"></div>
-          </div>
-          <div class="field-grid-3">
-            <div><label>도시</label><input value="Suwanee"></div>
-            <div><label>주</label><select><option selected>GA</option><option>AL</option></select></div>
-            <div><label>집 코드</label><input value="30024"></div>
-          </div>
-        </section>
+<main id="v-detail" class="view">
+  <div class="dark-card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><h1 style="margin:0;font-size:22px;color:#fff">주문 JOA-50241</h1><span class="badge b-warn">출고 대기</span><span style="color:#7DD3FC;font-weight:700">6099785143290</span></div>
+    <div class="dock-right">
+      <button type="button" class="btn-secondary">배송 조회</button>
+      <button type="button" class="btn-secondary">수정</button>
+      <span class="danger-sep"><button type="button" class="btn-danger">취소</button></span>
+    </div>
+  </div>
+  <div class="g2">
+    <section class="dark-card"><div class="dark-hd"><h2>보내는 분</h2></div><p style="margin:0;color:#CBD5E1"><b style="color:#fff">김스와니</b> · 470-555-0199<br>3131 Lawrenceville Suwanee Rd, Suite A1, Suwanee, GA 30024</p></section>
+    <section class="dark-card"><div class="dark-hd"><h2>받는 분</h2></div><p style="margin:0;color:#CBD5E1"><b style="color:#fff">이부산</b> · 010-5555-0102<br>부산광역시 해운대구 센텀중앙로 97 센텀스카이비즈 A동 1502호, 경비실 보관</p></section>
+  </div>
+  <section class="dark-card"><div class="dark-hd"><h2>품목</h2></div><table><thead><tr><th>품명</th><th>수량</th><th>단가</th></tr></thead><tbody><tr><td>VITAMIN</td><td>2</td><td>$18.00</td></tr><tr><td>CANDY</td><td>3</td><td>$4.00</td></tr></tbody></table></section>
+  <p class="fake-note">시연용 가짜 자료입니다</p>
+</main>
 
-        <section class="card">
-          <div class="card-hd"><h2 class="card-title"><span class="step-num">02</span>받는 분 (한국)</h2></div>
-          <div class="rec-list" aria-label="예전 받는 분 목록">
-            <button type="button" class="rec-item selected">
-              <span class="l1">이부산 · 010-5555-0102</span>
-              <span class="l2">부산광역시 해운대구 센텀중앙로 97 센텀스카이비즈 A동 1502호</span>
-            </button>
-            <button type="button" class="rec-item">
-              <span class="l1">박서울 · 010-5555-0101</span>
-              <span class="l2">서울특별시 강남구 테헤란로 152, 21층 2104호</span>
-            </button>
-          </div>
-          <div class="field-grid">
-            <div><label>이름</label><input value="이부산"></div>
-            <div><label>휴대폰</label><input value="010-5555-0102"></div>
-            <div class="field-full">
-              <label>주소</label>
-              <div class="input-with-btn">
-                <input value="부산광역시 해운대구 센텀중앙로 97 센텀스카이비즈 A동 1502호" readonly>
-                <button type="button" class="btn-secondary">주소 검색</button>
-              </div>
-            </div>
-            <div><label>상세주소</label><input value="경비실 보관"></div>
-            <div><label>통관번호</label><input value="P999900000102"></div>
-          </div>
-        </section>
-      </div>
+<main id="v-home" class="view">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px">
+    <h1 style="margin:0;font-size:22px;color:#fff">오늘 작업 공간</h1>
+    <button type="button" class="btn-primary">현장 접수 시작</button>
+  </div>
+  <div class="g2">
+    <section class="dark-card"><div class="dark-hd"><h2>검수 대기</h2><span class="badge b-warn">3건</span></div>
+      <div class="q-row"><div><b>#104 · 김스와니 → 이부산</b><div style="font-size:13px;color:#94A3B8">Suwanee, GA</div></div><span class="badge b-warn">검수 대기</span></div>
+      <div class="q-row"><div><b>#103 · 최둘루스 → 박서울</b><div style="font-size:13px;color:#94A3B8">Duluth, GA</div></div><span class="badge b-warn">검수 대기</span></div>
+      <div class="q-row"><div><b>#102 · 정존스 → 한대전</b><div style="font-size:13px;color:#94A3B8">Johns Creek, GA</div></div><span class="badge b-warn">검수 대기</span></div>
+    </section>
+    <section class="dark-card"><div class="dark-hd"><h2>출고 대기</h2><span class="badge b-done">2건 · 5박스</span></div>
+      <div class="q-row"><div><b>JOA-50241 · 김스와니 → 이부산</b><div style="font-size:13px;color:#94A3B8">2박스 · 6099785143290</div></div><span class="badge b-done">준비 완료</span></div>
+      <div class="q-row"><div><b>JOA-50240 · 이둘루스 → 최대구</b><div style="font-size:13px;color:#94A3B8">3박스 · 6099785143291</div></div><span class="badge b-done">준비 완료</span></div>
+    </section>
+  </div>
+  <p class="fake-note">시연용 가짜 자료입니다</p>
+</main>
 
-      <section class="card">
-        <div class="card-hd"><h2 class="card-title"><span class="step-num">03</span>보내는 품목</h2></div>
-        <div class="chips" aria-label="과거 품목 칩">
-          <button type="button" class="chip">VITAMIN</button>
-          <button type="button" class="chip">CANDY</button>
-          <button type="button" class="chip">COFFEE</button>
-          <button type="button" class="chip">CHOCOLATE</button>
-          <button type="button" class="chip">DOCUMENT</button>
-        </div>
-        <table class="item-table">
-          <thead><tr><th>품명</th><th style="width:90px">수량</th><th style="width:120px">단가 ($)</th></tr></thead>
-          <tbody>
-            <tr><td><input value="VITAMIN"></td><td><input value="2"></td><td><input value="18.00"></td></tr>
-            <tr><td><input value="CANDY"></td><td><input value="3"></td><td><input value="4.00"></td></tr>
-          </tbody>
-        </table>
-      </section>
-      <p class="fake-note">시연용 가짜 자료입니다 (조지아 스와니 · 부산 해운대구)</p>
-    </main>
-
-    <!-- 2) 주문 상세 -->
-    <main id="v-detail" class="view">
-      <div class="detail-head">
-        <div class="detail-id"><h1>주문 JOA-50241</h1><span class="badge warn">출고 대기</span></div>
-        <div class="detail-actions">
-          <button type="button" class="btn-secondary">배송 조회</button>
-          <button type="button" class="btn-secondary">수정</button>
-          <span class="danger-sep"><button type="button" class="btn-danger">취소</button></span>
-        </div>
-      </div>
-      <div class="info-grid">
-        <section class="card"><div class="card-hd"><h2 class="card-title">보내는 분</h2></div>
-          <dl class="kv"><dt>이름</dt><dd>김스와니</dd><dt>전화번호</dt><dd>470-555-0199</dd><dt>주소</dt><dd>3131 Lawrenceville Suwanee Rd, Suite A1, Suwanee, GA 30024</dd></dl>
-        </section>
-        <section class="card"><div class="card-hd"><h2 class="card-title">받는 분</h2></div>
-          <dl class="kv"><dt>이름</dt><dd>이부산</dd><dt>휴대폰</dt><dd>010-5555-0102</dd><dt>주소</dt><dd>부산광역시 해운대구 센텀중앙로 97 센텀스카이비즈 A동 1502호, 경비실 보관</dd><dt>운송장</dt><dd><strong>6099785143290</strong></dd></dl>
-        </section>
-      </div>
-      <section class="card"><div class="card-hd"><h2 class="card-title">품목</h2></div>
-        <table class="item-table"><thead><tr><th>품명</th><th>수량</th><th>단가</th></tr></thead>
-          <tbody><tr><td>VITAMIN</td><td>2</td><td>$18.00</td></tr><tr><td>CANDY</td><td>3</td><td>$4.00</td></tr></tbody>
-        </table>
-      </section>
-      <p class="fake-note">시연용 가짜 자료입니다</p>
-    </main>
-
-    <!-- 3) 첫 화면 -->
-    <main id="v-home" class="view">
-      <div class="home-hero">
-        <h1>오늘 작업 공간</h1>
-        <button type="button" class="btn-primary">현장 접수 시작</button>
-      </div>
-      <div class="home-panels">
-        <section class="card"><div class="card-hd"><h2 class="card-title">검수 대기 <span class="badge warn">3건</span></h2></div>
-          <div class="queue-row"><div><b>#104 · 김스와니 → 이부산</b><small>2026-12-13 · Suwanee, GA</small></div><span class="badge warn">검수 대기</span></div>
-          <div class="queue-row"><div><b>#103 · 최둘루스 → 박서울</b><small>2026-12-13 · Duluth, GA</small></div><span class="badge warn">검수 대기</span></div>
-          <div class="queue-row"><div><b>#102 · 정존스 → 한대전</b><small>2026-12-13 · Johns Creek, GA</small></div><span class="badge warn">검수 대기</span></div>
-        </section>
-        <section class="card"><div class="card-hd"><h2 class="card-title">출고 대기 <span class="badge done">2건 · 5박스</span></h2></div>
-          <div class="queue-row"><div><b>JOA-50241 · 김스와니 → 이부산</b><small>2박스 · 6099785143290</small></div><span class="badge done">준비 완료</span></div>
-          <div class="queue-row"><div><b>JOA-50240 · 이둘루스 → 최대구</b><small>3박스 · 6099785143291</small></div><span class="badge done">준비 완료</span></div>
-        </section>
-      </div>
-      <p class="fake-note">시연용 가짜 자료입니다</p>
-    </main>
   </div>
 </div>
 
@@ -314,5 +214,6 @@ foldBtn?.addEventListener('click',()=>{
   foldBtn.setAttribute('aria-expanded',String(!c));
 });
 </script>
+
 </body>
 </html>
